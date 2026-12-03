@@ -119,6 +119,22 @@
   .btn.loading .spin{display:inline-block}
   @keyframes r{to{transform:rotate(360deg)}}
   .safe{font-size:13px;color:var(--dim);line-height:1.45}
+  .who{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--surface);margin-bottom:28px}
+  .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface-2)}
+  .who .k{font-size:12.5px;color:var(--muted)}
+  .who .n{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .who .d{font-size:13.5px;color:var(--muted)}
+  .help{display:block;text-align:center;font-size:14.5px;color:var(--blue);min-height:44px;transition:color .2s}
+  .help:hover{color:var(--ink)}
+  .lock{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--dim);line-height:1.45;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .lock svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .next{margin-top:44px}
+  .next h2{font-size:22px;font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+  .next ol{list-style:none;display:grid;gap:10px}
+  .next li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-in);border:1px solid var(--line);background:var(--surface)}
+  .next .n{font-size:13.5px;font-weight:600;color:var(--blue);min-width:22px;padding-top:2px;font-variant-numeric:tabular-nums}
+  .next b{display:block;font-weight:600;font-size:16px}
+  .next span span{font-size:14.5px;color:var(--muted)}
   .metodo{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin-top:4px}
   .metodo label{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:calc(var(--r-in) - 2px);
     border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:15px;font-weight:600;transition:border-color .2s,background .2s}
@@ -187,6 +203,14 @@
     <p class="test" id="testBanner" hidden><span aria-hidden="true">●</span><span><b>Cartão em modo de teste.</b> O pagamento pelo Mercado Pago ainda não cobra valor real. O Pix direto é real.</span></p>
 
     <section id="checkout" aria-labelledby="titulo">
+      <div class="who">
+        <img src="/assets/tallis-avatar.webp" width="56" height="56" alt="Foto de Tallis do Carmo">
+        <div>
+          <div class="k">Você está pagando a</div>
+          <div class="n">Tallis do Carmo</div>
+          <div class="d">Designer e desenvolvedor web · <span style="white-space:nowrap">Tucano-BA</span></div>
+        </div>
+      </div>
       <h1 id="titulo">Pague a entrada e <span>seu projeto começa</span>.</h1>
       <p class="lead">Você paga <b>50% agora</b> e os outros 50% só quando aprovar o resultado. Pix direto ou cartão pelo Mercado Pago.</p>
 
@@ -224,6 +248,9 @@
             <button class="btn" type="submit" id="payBtn"><span class="spin" aria-hidden="true"></span><span id="payTxt">Pagar entrada</span></button>
             <p class="safe" style="margin-top:12px">O pagamento é feito na página do Mercado Pago. Este site não recebe nem guarda dados do seu cartão.</p>
           </div>
+
+          <p class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Conexão segura. Cartão processado pelo Mercado Pago. Pix direto para a conta de Tallis Carvalho do Carmo, sem intermediário.</span></p>
+          <a class="help" id="helpWa" target="_blank" rel="noopener">Dúvidas antes de pagar? Fale comigo no WhatsApp ↗</a>
         </div>
       </form>
     </section>
@@ -234,6 +261,15 @@
       <p id="stP"></p>
       <a class="btn" id="stWa" target="_blank" rel="noopener">Falar com o Tallis no WhatsApp ↗</a>
       <button type="button" class="again" id="stAgain">Voltar para o pagamento</button>
+    </section>
+
+    <section class="next" aria-labelledby="t-next">
+      <h2 id="t-next">Depois que você pagar</h2>
+      <ol>
+        <li><span class="n">01</span><span><b>Você me envia as informações do negócio</b><span>Pelo WhatsApp: logo, fotos, textos, cardápio ou serviços. Eu te ajudo com o que faltar.</span></span></li>
+        <li><span class="n">02</span><span><b>Eu entrego em até 5 dias úteis</b><span>Você recebe o link para ver tudo funcionando no celular e pedir ajustes.</span></span></li>
+        <li><span class="n">03</span><span><b>Você aprova e paga o restante</b><span>Os outros 50% só depois que estiver do jeito combinado. Aí o projeto vai para o seu domínio.</span></span></li>
+      </ol>
     </section>
 
     <section class="terms" aria-labelledby="t-cond">
@@ -326,6 +362,9 @@
     }
     try { navigator.clipboard.writeText(code).then(ok, fallback); } catch(e){ fallback(); }
   });
+  var help = document.getElementById("helpWa");
+  help.href = wa("Olá, Tallis! Tenho uma dúvida antes de pagar a entrada.");
+  help.addEventListener("click", function(){ track("contato", { canal: "whatsapp", origem: "pagar-duvida" }); });
   document.getElementById("pixWa").addEventListener("click", function(){ track("contato", { canal: "whatsapp", origem: "pix-comprovante" }); });
 
   var toast = document.getElementById("toast");
