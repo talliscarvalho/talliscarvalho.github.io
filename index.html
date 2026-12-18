@@ -126,6 +126,16 @@
   .svc.feat{border-color:var(--feat-line);background:var(--surface-2)}
   .svc.feat h3{font-size:25px;letter-spacing:-.03em}
   .svc.feat .price b{font-size:22px}
+  .svc{position:relative;overflow:hidden;isolation:isolate}
+  .svc .bg{position:absolute;right:0;bottom:0;width:62%;height:72%;z-index:-1;pointer-events:none;
+    background:var(--blue);-webkit-mask:var(--img-d) right bottom/contain no-repeat;mask:var(--img-d) right bottom/contain no-repeat;
+    opacity:.2;transition:opacity .3s}
+  .svc:hover .bg{opacity:.28}
+  .svc.feat .bg{opacity:.24}
+  .svc.feat:hover .bg{opacity:.32}
+  [data-theme="light"] .svc .bg{opacity:.12;-webkit-mask-image:var(--img);mask-image:var(--img)}
+  [data-theme="light"] .svc:hover .bg{opacity:.2}
+  [data-theme="light"] .svc.feat .bg{opacity:.15}
   .badge{align-self:flex-start;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 
   .steps{list-style:none;display:grid;grid-template-columns:1fr}
@@ -250,6 +260,35 @@
   .theme .sun{opacity:0;transform:rotate(-45deg) scale(.7);filter:blur(2px)}
   [data-theme="light"] .theme .sun{opacity:1;transform:none;filter:none}
   [data-theme="light"] .theme .moon{opacity:0;transform:rotate(45deg) scale(.7);filter:blur(2px)}
+
+  /* demonstração: cardápio para pizzarias */
+  .reels{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62%);gap:16px;overflow-x:auto;
+    scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:8px 0 0;list-style:none;scrollbar-width:thin}
+  .reels li{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+  .reels .mini{padding:6px;border-radius:30px;background:oklch(0.16 0.01 265);box-shadow:0 0 0 1px var(--line),0 20px 40px -22px oklch(0 0 0 / .5)}
+  .reels video{display:block;width:100%;aspect-ratio:480/1038;border-radius:24px;background:#fff;object-fit:cover}
+  .reels b{display:block;font-size:16px;font-weight:600}
+  .reels small{display:block;font-size:14px;color:var(--muted);font-weight:300;line-height:1.4;margin-top:2px}
+  @media (min-width:1000px){ .reels{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin-top:24px} }
+  .demo{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+  .demo h2{margin-bottom:14px}
+  .demo .feats{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+  .demo .feats li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+  .demo .feats li::before{content:"";flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px}
+  .demo .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+  .demo .acts .sec{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);transition:color .2s}
+  .demo .acts .sec:hover{color:var(--blue)}
+  .phone{justify-self:center;width:min(100%,340px);padding:10px;border-radius:46px;background:oklch(0.16 0.01 265);
+    box-shadow:0 0 0 1px var(--line),0 30px 60px -24px oklch(0 0 0 / .55)}
+  .phone .screen{border-radius:36px;overflow:hidden;transform:translateZ(0);background:#fff}
+  .phone iframe{display:block;width:100%;height:640px;border:0}
+  .phone-note{justify-self:center;margin-top:-22px;font-size:13.5px;color:var(--muted);text-align:center}
+  @media (min-width:1000px){
+    .demo{grid-template-columns:1fr 380px;gap:64px}
+    .phone{width:360px}
+    .phone iframe{height:700px}
+    .phone-note{grid-column:2}
+  }
   @media (prefers-reduced-motion:reduce){ body,.theme svg{transition:none} }
   @media (prefers-reduced-motion:reduce){ .track{animation:none} html{scroll-behavior:auto} }
 </style>
@@ -293,6 +332,37 @@
         <p class="lead">Clique no serviço para pedir o orçamento direto no WhatsApp.</p>
       </div>
       <div class="list" id="list"></div>
+    </div>
+  </section>
+
+
+  <section class="block" id="pizzaria" aria-labelledby="t-pizzaria">
+    <div class="container demo">
+      <div>
+        <p class="eyebrow">✦ Demonstração</p>
+        <h2 id="t-pizzaria">Cardápio para pizzarias</h2>
+        <p class="lead">Um modelo funcionando de verdade. Teste no celular como o seu cliente vai pedir: escolhe a pizza, monta do jeito dele e o pedido chega pronto no seu WhatsApp.</p>
+        <ul class="feats">
+          <li>Pizza meio a meio, com tamanho, borda e massa à escolha</li>
+          <li>Entrega ou retirada, com taxa, pedido mínimo e cupom de desconto</li>
+          <li>Endereço com busca pelo CEP e localização pelo GPS</li>
+          <li>Sem login e sem aplicativo para baixar: abre direto no celular</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" data-wa="Olá, Tallis! Vi o cardápio de pizzaria no seu site e quero um para a minha." data-ev="demo pizzaria">Quero um para minha pizzaria ↗</a>
+          <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Abrir em tela cheia ↗</a>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen"><iframe src="https://pizzacardapio.github.io/" title="Modelo de cardápio digital para pizzaria" loading="lazy"></iframe></div>
+      </div>
+      <p class="phone-note">Nome, preços e horários são exemplos.</p>
+      <ul class="reels" aria-label="O cardápio funcionando">
+        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></div><div><b>Meio a meio</b><small>Desliza cada metade para trocar o sabor.</small></div></li>
+        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></div><div><b>Monte do seu jeito</b><small>Tamanho, massa, borda e adicionais, com o preço na hora.</small></div></li>
+        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></div><div><b>Sacola e cupom</b><small>Bebida em um toque e desconto aplicado na hora.</small></div></li>
+        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></div><div><b>Pedido no WhatsApp</b><small>CEP preenche o endereço e o pedido sai pronto.</small></div></li>
+      </ul>
     </div>
   </section>
 
@@ -383,7 +453,8 @@
     a.className = "svc" + (s[4] ? " feat" : "");
     a.href = wa("Olá, Tallis! Quero um orçamento de " + s[3] + ".");
     a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = (s[5] ? '<span class="badge">' + s[5] + "</span>" : "") +
+    a.innerHTML = '<span class="bg" aria-hidden="true" style="--img:url(assets/servicos/svc-' + (i + 1) + '.webp);--img-d:url(assets/servicos/svc-' + (i + 1) + 'd.webp)"></span>' +
+      (s[5] ? '<span class="badge">' + s[5] + "</span>" : "") +
       '<div class="row1"><h3>' + s[0] + "</h3></div>" +
       "<p>" + s[1] + "</p>" +
       '<div class="row2"><span class="go">Orçar ' + arrow + "</span></div>";
@@ -399,6 +470,23 @@
   document.querySelectorAll("[data-wa]").forEach(function(el){
     el.href = wa(el.getAttribute("data-wa")); el.target = "_blank"; el.rel = "noopener";
     el.addEventListener("click", function(){ track("whatsapp", el.getAttribute("data-ev") || ""); });
+  });
+
+  /* vídeos da demonstração: tocam só quando aparecem na tela */
+  (function(){
+    var vids=document.querySelectorAll(".reels video");
+    if(!vids.length) return;
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(calm||!("IntersectionObserver" in window)) return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){ if(v.preload!=="auto"){v.preload="auto";v.load();} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      else v.pause();
+    });},{threshold:.35});
+    vids.forEach(function(v){io.observe(v);});
+  })();
+  document.querySelectorAll('a.sec[data-ev^="demo"]').forEach(function(el){
+    el.addEventListener("click", function(){ track("demo", el.getAttribute("data-ev")); });
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(el){
     el.addEventListener("click", function(){ track("email", el.getAttribute("data-ev") || ""); });
