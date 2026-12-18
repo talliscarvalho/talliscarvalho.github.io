@@ -1,17 +1,17 @@
 # Tallis do Carmo
 
-> Designer e desenvolvedor web em Tucano-BA. Cria cardápio digital, página de links, sites e lojas on-line, identidade visual, posts para redes sociais e automação com IA para pequenos negócios de Tucano, Ribeira do Pombal, Serrinha, Feira de Santana e região.
+> Designer e desenvolvedor web em Tucano-BA. Cria cardápio digital com pedido no WhatsApp, perfil no Google Meu Negócio, sites, lojas on-line e páginas de links, atendimento automático no WhatsApp, controle de vendas e cobranças e identidade visual para pequenos negócios de Tucano, Ribeira do Pombal, Serrinha, Feira de Santana e região.
 
 ## Página
 - [Tallis do Carmo](https://tallisdocarmo.com.br/): todos os serviços e contato para orçamento pelo WhatsApp.
 
 ## Serviços (orçamento pelo WhatsApp)
-- Cardápio digital
-- Página de links
-- Site ou loja on-line
-- CRM e Financeiro
+- Cardápio digital com pedido no WhatsApp
+- Google Meu Negócio
+- Site, loja on-line ou página de links
+- Atendimento automático no WhatsApp
+- Controle de vendas e cobranças
 - Identidade visual
-- Automação com IA
 
 ## O que vem incluso
 - Entrega em até 5 dias úteis
