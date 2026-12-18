@@ -239,7 +239,7 @@
 
 
   /* demonstração: cardápio para pizzarias */
-  .flow{grid-column:1/-1;position:relative;margin-top:8px;--w:220px;--h:calc(var(--w)*1038/480 + 12px)}
+  .flow{position:relative;margin-top:8px;--w:220px;--h:calc(var(--w)*1038/480 + 12px)}
   .flow-stage{position:relative;height:calc(var(--h) + 8px);overflow:hidden;touch-action:pan-y;user-select:none}
   .flow .slide{position:absolute;left:50%;top:4px;width:var(--w);margin-left:calc(var(--w)/-2);list-style:none;
     padding:6px;border-radius:30px;background:oklch(0.16 0.01 265);box-shadow:0 0 0 1px var(--line),0 24px 44px -22px oklch(0 0 0 / .55);
@@ -262,6 +262,7 @@
   .flow-cap small{display:block;font-size:14.5px;color:var(--muted);font-weight:300;margin-top:3px}
   .flow-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
   .flow-dots button{width:8px;height:8px;border-radius:5px;border:0;padding:0;background:var(--line-strong);cursor:pointer;transition:width .3s,background .3s}
+  .phone-note{margin-top:14px;font-size:13.5px;color:var(--muted);text-align:center}
   .flow-dots button[aria-current="true"]{width:24px;background:var(--blue)}
   @media (min-width:700px){ .flow{--w:250px} }
   @media (prefers-reduced-motion:reduce){ .flow .slide{transition:none} }
@@ -273,16 +274,8 @@
   .demo .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
   .demo .acts .sec{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);transition:color .2s}
   .demo .acts .sec:hover{color:var(--blue)}
-  .phone{justify-self:center;width:min(100%,340px);padding:10px;border-radius:46px;background:oklch(0.16 0.01 265);
-    box-shadow:0 0 0 1px var(--line),0 30px 60px -24px oklch(0 0 0 / .55)}
-  .phone .screen{border-radius:36px;overflow:hidden;transform:translateZ(0);background:#fff}
-  .phone iframe{display:block;width:100%;height:640px;border:0}
-  .phone-note{justify-self:center;margin-top:-22px;font-size:13.5px;color:var(--muted);text-align:center}
   @media (min-width:1000px){
-    .demo{grid-template-columns:1fr 380px;gap:64px}
-    .phone{width:360px}
-    .phone iframe{height:700px}
-    .phone-note{grid-column:2}
+    .demo{grid-template-columns:1fr 540px;gap:48px}
   }
   @media (prefers-reduced-motion:reduce){ body{transition:none} }
   @media (prefers-reduced-motion:reduce){ .track{animation:none} html{scroll-behavior:auto} }
@@ -326,7 +319,7 @@
       <div>
         <p class="eyebrow">✦ Demonstração</p>
         <h2 id="t-pizzaria">Cardápio para pizzarias</h2>
-        <p class="lead">Um modelo funcionando de verdade. Teste no celular como o seu cliente vai pedir: escolhe a pizza, monta do jeito dele e o pedido chega pronto no seu WhatsApp.</p>
+        <p class="lead">Um modelo funcionando de verdade. Veja como o seu cliente vai pedir: escolhe a pizza, monta do jeito dele e o pedido chega pronto no seu WhatsApp.</p>
         <ul class="feats">
           <li>Pizza meio a meio, com tamanho, borda e massa à escolha</li>
           <li>Entrega ou retirada, com taxa, pedido mínimo e cupom de desconto</li>
@@ -335,13 +328,9 @@
         </ul>
         <div class="acts">
           <a class="btn" data-wa="Olá, Tallis! Vi o cardápio de pizzaria no seu site e quero um para a minha." data-ev="demo pizzaria">Quero um para minha pizzaria ↗</a>
-          <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Abrir em tela cheia ↗</a>
+          <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Testar o modelo ↗</a>
         </div>
       </div>
-      <div class="phone">
-        <div class="screen"><iframe src="https://pizzacardapio.github.io/" title="Modelo de cardápio digital para pizzaria" loading="lazy"></iframe></div>
-      </div>
-      <p class="phone-note">Nome, preços e horários são exemplos.</p>
       <div class="flow" id="flow" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
         <ul class="flow-stage">
           <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
@@ -353,6 +342,7 @@
         <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <p class="flow-cap" aria-live="polite"></p>
         <div class="flow-dots"></div>
+        <p class="phone-note">Nome, preços e horários são exemplos.</p>
       </div>
     </div>
   </section>
