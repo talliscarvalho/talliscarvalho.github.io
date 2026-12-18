@@ -220,7 +220,13 @@
   body{transition:background-color .3s,color .3s}
 
 
-  /* demonstração: cardápio para pizzarias */
+  /* demonstração: cardápios */
+  .tabs{display:inline-flex;gap:4px;padding:4px;margin:14px 0 30px;border-radius:999px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+  .tabs button{border:0;background:none;padding:10px 18px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+  .tabs button small{font-weight:400;font-size:13px;margin-left:4px;opacity:.8}
+  .tabs button[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-ink)}
+  .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .demo[hidden]{display:none}
   .flow{position:relative;margin-top:8px;--w:220px;--h:calc(var(--w)*1038/480 + 12px)}
   .flow-stage{position:relative;height:calc(var(--h) + 8px);overflow:hidden;touch-action:pan-y;user-select:none}
   .flow .slide{position:absolute;left:50%;top:4px;width:var(--w);margin-left:calc(var(--w)/-2);list-style:none;
@@ -295,36 +301,72 @@
   </section>
 
 
-  <section class="block" id="pizzaria" aria-labelledby="t-pizzaria">
-    <div class="container demo">
-      <div>
-        <p class="eyebrow">✦ Demonstração</p>
-        <h2 id="t-pizzaria">Cardápio para pizzarias</h2>
-        <p class="lead">Seu próprio canal de pedidos, sem depender de aplicativo de delivery. O cliente monta a pizza no celular e o pedido chega pronto no seu WhatsApp.</p>
-        <ul class="feats">
-          <li><span><b>Pare de pagar comissão por pedido.</b> O cliente pede direto com você, sem a porcentagem dos aplicativos de delivery.</span></li>
-          <li><span><b>Pedido completo, sem erro de anotação.</b> Sabores, tamanho, borda, endereço, pagamento e total chegam escritos no WhatsApp.</span></li>
-          <li><span><b>Cardápio do jeito da sua pizzaria.</b> Categorias, meio a meio, bordas, adicionais, combos e bebidas, organizados como você trabalha.</span></li>
-          <li><span><b>Promoções que ajudam a vender mais.</b> Destaque a pizza da semana, ofereça cupom e sugira a bebida na hora de fechar o pedido.</span></li>
-          <li><span><b>Bonito e fácil para o cliente.</b> Abre direto no celular, sem login e sem aplicativo para baixar.</span></li>
-        </ul>
-        <div class="acts">
-          <a class="btn" data-wa="Olá, Tallis! Vi o cardápio de pizzaria no seu site e quero um para a minha." data-ev="demo pizzaria">Quero um para minha pizzaria ↗</a>
-          <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Testar o modelo ↗</a>
+  <section class="block" id="demonstracao" aria-label="Demonstração">
+    <div class="container">
+      <p class="eyebrow">✦ Demonstração</p>
+      <div class="tabs" role="tablist" aria-label="Escolha o modelo">
+        <button type="button" role="tab" id="tab-pizzaria" aria-controls="p-pizzaria" aria-selected="true">Pizzaria <small>completo</small></button>
+        <button type="button" role="tab" id="tab-lanchonete" aria-controls="p-lanchonete" aria-selected="false" tabindex="-1">Lanchonete <small>simplificado</small></button>
+      </div>
+      <div class="demo" id="p-pizzaria" role="tabpanel" aria-labelledby="tab-pizzaria">
+        <div>
+          <h2>Cardápio para pizzarias</h2>
+          <p class="lead">Seu próprio canal de pedidos, sem depender de aplicativo de delivery. O cliente monta a pizza no celular e o pedido chega pronto no seu WhatsApp.</p>
+          <ul class="feats">
+            <li><span><b>Pare de pagar comissão por pedido.</b> O cliente pede direto com você, sem a porcentagem dos aplicativos de delivery.</span></li>
+            <li><span><b>Pedido completo, sem erro de anotação.</b> Sabores, tamanho, borda, endereço, pagamento e total chegam escritos no WhatsApp.</span></li>
+            <li><span><b>Cardápio do jeito da sua pizzaria.</b> Categorias, meio a meio, bordas, adicionais, combos e bebidas, organizados como você trabalha.</span></li>
+            <li><span><b>Promoções que ajudam a vender mais.</b> Destaque a pizza da semana, ofereça cupom e sugira a bebida na hora de fechar o pedido.</span></li>
+            <li><span><b>Bonito e fácil para o cliente.</b> Abre direto no celular, sem login e sem aplicativo para baixar.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" data-wa="Olá, Tallis! Vi o cardápio de pizzaria no seu site e quero um para a minha." data-ev="demo pizzaria">Quero um para minha pizzaria ↗</a>
+            <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Testar o modelo ↗</a>
+          </div>
+        </div>
+        <div class="flow" id="flow-pizzaria" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
+          <ul class="flow-stage">
+            <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Monte do seu jeito" data-d="Tamanho, massa, borda e adicionais, com o preço na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Sacola e cupom" data-d="Bebida em um toque e desconto aplicado na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Pedido no WhatsApp" data-d="CEP preenche o endereço e o pedido sai pronto."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></li>
+          </ul>
+          <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <p class="flow-cap" aria-live="polite"></p>
+          <div class="flow-dots"></div>
+          <p class="phone-note">Nome, preços e horários são exemplos.</p>
         </div>
       </div>
-      <div class="flow" id="flow" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
-        <ul class="flow-stage">
-          <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
-          <li class="slide" data-t="Monte do seu jeito" data-d="Tamanho, massa, borda e adicionais, com o preço na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></li>
-          <li class="slide" data-t="Sacola e cupom" data-d="Bebida em um toque e desconto aplicado na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></li>
-          <li class="slide" data-t="Pedido no WhatsApp" data-d="CEP preenche o endereço e o pedido sai pronto."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></li>
-        </ul>
-        <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <p class="flow-cap" aria-live="polite"></p>
-        <div class="flow-dots"></div>
-        <p class="phone-note">Nome, preços e horários são exemplos.</p>
+      <div class="demo" id="p-lanchonete" role="tabpanel" aria-labelledby="tab-lanchonete" hidden>
+        <div>
+          <h2>Cardápio simplificado</h2>
+          <p class="lead">Uma versão mais simples e direta, para lanchonetes, pastelarias e hamburguerias. Tudo o que precisa para vender pelo WhatsApp, sem complicar para você nem para o cliente.</p>
+          <ul class="feats">
+            <li><span><b>Cardápio por categorias, com busca.</b> Pastéis, lanches, porções e bebidas, cada um no seu lugar.</span></li>
+            <li><span><b>Adicionais e observação em cada item.</b> O cliente marca os extras e escreve como quer o pedido.</span></li>
+            <li><span><b>Taxa de entrega por região.</b> Cada bairro ou distrito com o seu valor, somado sozinho no total.</span></li>
+            <li><span><b>Localização pelo GPS.</b> O entregador recebe o ponto exato no mapa e não se perde.</span></li>
+            <li><span><b>Pix, cartão, dinheiro e vale-refeição.</b> Com campo de troco e o pagamento escrito no pedido.</span></li>
+            <li><span><b>Número reserva no WhatsApp.</b> Se o principal não responder, o pedido vai para o outro número.</span></li>
+            <li><span><b>Sem comissão por pedido.</b> O cliente pede direto com você, sem aplicativo no meio.</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn" data-wa="Olá, Tallis! Vi o cardápio simplificado no seu site e quero um para o meu negócio." data-ev="demo lanchonete">Quero um para meu negócio ↗</a>
+          </div>
+        </div>
+        <div class="flow" id="flow-lanchonete" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
+          <ul class="flow-stage">
+            <li class="slide" data-t="Cardápio por categoria" data-d="Um toque na categoria e o cardápio vai direto para ela."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/cats.jpg" aria-label="Cardápio por categoria: Um toque na categoria e o cardápio vai direto para ela."><source src="assets/demo-lanchonete/cats.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Adicionais e observação" data-d="O cliente marca os extras e escreve como quer."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/item.jpg" aria-label="Adicionais e observação: O cliente marca os extras e escreve como quer."><source src="assets/demo-lanchonete/item.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Entrega por região" data-d="A taxa muda com a região e o GPS marca o endereço."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/entrega.jpg" aria-label="Entrega por região: A taxa muda com a região e o GPS marca o endereço."><source src="assets/demo-lanchonete/entrega.mp4" type="video/mp4"></video></li>
+            <li class="slide" data-t="Pedido pronto no WhatsApp" data-d="Mensagem completa, com número reserva se o principal não responder."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/final.jpg" aria-label="Pedido pronto no WhatsApp: Mensagem completa, com número reserva se o principal não responder."><source src="assets/demo-lanchonete/final.mp4" type="video/mp4"></video></li>
+          </ul>
+          <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <p class="flow-cap" aria-live="polite"></p>
+          <div class="flow-dots"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -419,8 +461,7 @@
   });
 
   /* carrossel de vídeos da demonstração */
-  (function(){
-    var root=document.getElementById("flow"); if(!root) return;
+  document.querySelectorAll(".flow").forEach(function(root){
     var slides=[].slice.call(root.querySelectorAll(".slide")), n=slides.length, cur=0, seen=false;
     var cap=root.querySelector(".flow-cap"), dots=root.querySelector(".flow-dots");
     var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -451,6 +492,20 @@
       new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; sync(); }); },{threshold:.3}).observe(root);
     }
     sync();
+  });
+
+  /* abas da demonstração */
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+    function pick(t){
+      tabs.forEach(function(x){ var on=x===t; x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden=!on; });
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener("click",function(){ pick(t); track("demo","aba "+t.id); });
+      t.addEventListener("keydown",function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d)return;
+        var n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); });
+    });
   })();
   document.querySelectorAll('a.sec[data-ev^="demo"]').forEach(function(el){
     el.addEventListener("click", function(){ track("demo", el.getAttribute("data-ev")); });
