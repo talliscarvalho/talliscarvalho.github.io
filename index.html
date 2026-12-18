@@ -89,12 +89,6 @@
   .ctas .sec:hover{color:var(--blue)}
   .note{font-size:13.5px;color:var(--dim)}
 
-  .marquee{margin-top:44px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .track{display:flex;width:max-content;padding:16px 0;font-size:19px;font-weight:500;white-space:nowrap;animation:marquee 32s linear infinite}
-  .track span{padding:0 18px;display:inline-flex;align-items:center;gap:36px}
-  .track span::after{content:"✦";color:var(--blue);font-size:13px}
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   .block{padding-top:64px}
   .eyebrow{font-size:12.5px;color:var(--blue);letter-spacing:.16em;font-weight:500;text-transform:uppercase}
@@ -117,16 +111,6 @@
   .svc.feat{border-color:var(--feat-line);background:var(--surface-2)}
   .svc.feat h3{font-size:25px;letter-spacing:-.03em}
   .svc.feat .price b{font-size:22px}
-  .svc{position:relative;overflow:hidden;isolation:isolate}
-  .svc .bg{position:absolute;right:0;bottom:0;width:62%;height:72%;z-index:-1;pointer-events:none;
-    background:var(--blue);-webkit-mask:var(--img) right bottom/contain no-repeat;mask:var(--img) right bottom/contain no-repeat;
-    opacity:.2;transition:opacity .3s}
-  .svc:hover .bg{opacity:.28}
-  .svc.feat .bg{opacity:.24}
-  .svc.feat:hover .bg{opacity:.32}
-  [data-theme="light"] .svc .bg{opacity:.12}
-  [data-theme="light"] .svc:hover .bg{opacity:.2}
-  [data-theme="light"] .svc.feat .bg{opacity:.15}
   .badge{align-self:flex-start;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 
   .steps{list-style:none;display:grid;grid-template-columns:1fr}
@@ -184,9 +168,7 @@
     .intro-side{gap:22px;padding-bottom:8px}
     .lead{font-size:19px}
 
-    .marquee{margin-top:64px}
-    .track{font-size:22px;padding:20px 0}
-
+  
     .block{padding-top:80px}
     h2{font-size:clamp(36px,3.4vw,48px)}
     .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin:12px 0 36px}
@@ -278,7 +260,7 @@
     .demo{grid-template-columns:1fr 540px;gap:48px}
   }
   @media (prefers-reduced-motion:reduce){ body{transition:none} }
-  @media (prefers-reduced-motion:reduce){ .track{animation:none} html{scroll-behavior:auto} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
@@ -299,8 +281,6 @@
       </div>
     </div>
   </section>
-
-  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
   <section class="block" id="servicos" aria-labelledby="t-servicos">
     <div class="container">
@@ -422,8 +402,7 @@
     a.className = "svc" + (s[4] ? " feat" : "");
     a.href = wa("Olá, Tallis! Quero um orçamento de " + s[3] + ".");
     a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = '<span class="bg" aria-hidden="true" style="--img:url(assets/servicos/svc-' + (i + 1) + '.webp)"></span>' +
-      (s[5] ? '<span class="badge">' + s[5] + "</span>" : "") +
+    a.innerHTML = (s[5] ? '<span class="badge">' + s[5] + "</span>" : "") +
       '<div class="row1"><h3>' + s[0] + "</h3></div>" +
       "<p>" + s[1] + "</p>" +
       '<div class="row2"><span class="go">Orçar ' + arrow + "</span></div>";
@@ -431,10 +410,6 @@
     list.appendChild(a);
   });
 
-  var items = ["Cardápio digital","Google Meu Negócio","Sites","Lojas on-line","Página de links","Atendimento automático","Controle de vendas","Identidade visual"];
-  var tr = document.getElementById("track"), html = "";
-  for (var k = 0; k < 2; k++) items.forEach(function(it){ html += "<span>" + it + "</span>"; });
-  tr.innerHTML = html;
 
   document.querySelectorAll("[data-wa]").forEach(function(el){
     el.href = wa(el.getAttribute("data-wa")); el.target = "_blank"; el.rel = "noopener";
