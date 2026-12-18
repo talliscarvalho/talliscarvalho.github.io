@@ -227,18 +227,17 @@
   .tabs button[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-ink)}
   .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .demo[hidden]{display:none}
-  .demo-open{position:relative;display:grid;place-items:center;align-content:center;gap:18px;width:100%;max-width:440px;justify-self:center;
-    aspect-ratio:4/5;border:0;border-radius:32px;overflow:hidden;cursor:pointer;color:#fff;background:oklch(0.2 0.02 260);isolation:isolate;
-    box-shadow:0 24px 50px -28px oklch(0 0 0 / .5)}
-  .demo-open .bgimg{position:absolute;inset:-30px;z-index:-1;background-size:cover;background-position:center top;filter:blur(16px) saturate(.9);transform:scale(1.1);opacity:.75;transition:transform .5s}
-  .demo-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,oklch(0.15 0.02 260 / .35),oklch(0.15 0.02 260 / .7))}
-  .demo-open:hover .bgimg{transform:scale(1.16)}
-  .demo-open .play{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px oklch(0 0 0 / .35);transition:transform .25s}
+  .demo-open{position:relative;display:flex;align-items:center;gap:16px;width:auto;max-width:100%;margin:22px 0 4px;
+    padding:14px 26px 14px 14px;border:0;border-radius:20px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;
+    background:oklch(0.2 0.02 260);isolation:isolate;box-shadow:0 18px 36px -22px oklch(0 0 0 / .5)}
+  .demo-open .bgimg{position:absolute;inset:-30px;z-index:-1;background-size:cover;background-position:center 30%;filter:blur(14px) saturate(.9);opacity:.6;transition:transform .5s}
+  .demo-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(0.15 0.02 260 / .55),oklch(0.15 0.02 260 / .8))}
+  .demo-open:hover .bgimg{transform:scale(1.08)}
+  .demo-open .play{flex-shrink:0;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px oklch(0 0 0 / .3);transition:transform .25s}
   .demo-open:hover .play{transform:scale(1.07)}
-  .demo-open .play svg{width:34px;height:34px;fill:oklch(0.2 0.01 265);margin-left:5px}
-  .demo-open .txt{text-align:center}
-  .demo-open b{display:block;font-size:20px;font-weight:600}
-  .demo-open small{display:block;font-size:14.5px;opacity:.8;margin-top:4px;font-weight:300}
+  .demo-open .play svg{width:22px;height:22px;fill:oklch(0.2 0.01 265);margin-left:3px}
+  .demo-open b{display:block;font-size:17px;font-weight:600}
+  .demo-open small{display:block;font-size:14px;opacity:.8;margin-top:2px;font-weight:300}
   .demo-open:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
   .demo-dlg{margin:auto;border:0;padding:18px 0 22px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--bg);color:var(--ink);overflow:auto}
   .demo-dlg::backdrop{background:oklch(0.15 0.02 260 / .55);backdrop-filter:blur(6px)}
@@ -285,7 +284,7 @@
   .demo .acts .sec{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);transition:color .2s}
   .demo .acts .sec:hover{color:var(--blue)}
   @media (min-width:1000px){
-    .demo{grid-template-columns:1fr 540px;gap:48px}
+    .demo{grid-template-columns:minmax(0,760px)}
   }
   @media (prefers-reduced-motion:reduce){ body{transition:none} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
@@ -333,6 +332,11 @@
         <div>
           <h2>Cardápio para pizzarias</h2>
           <p class="lead">Seu próprio canal de pedidos, sem depender de aplicativo de delivery. O cliente monta a pizza no celular e o pedido chega pronto no seu WhatsApp.</p>
+          <button type="button" class="demo-open" data-dlg="dlg-pizzaria" data-ev="demo abrir pizzaria">
+            <span class="bgimg" style="background-image:url(assets/demo-pizzaria/meio.jpg)" aria-hidden="true"></span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
+          </button>
           <ul class="feats">
             <li><span><b>Pare de pagar comissão por pedido.</b> O cliente pede direto com você, sem a porcentagem dos aplicativos de delivery.</span></li>
             <li><span><b>Pedido completo, sem erro de anotação.</b> Sabores, tamanho, borda, endereço, pagamento e total chegam escritos no WhatsApp.</span></li>
@@ -345,16 +349,16 @@
             <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Testar o modelo ↗</a>
           </div>
         </div>
-        <button type="button" class="demo-open" data-dlg="dlg-pizzaria" data-ev="demo abrir pizzaria">
-          <span class="bgimg" style="background-image:url(assets/demo-pizzaria/meio.jpg)" aria-hidden="true"></span>
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
-        </button>
       </div>
       <div class="demo" id="p-lanchonete" role="tabpanel" aria-labelledby="tab-lanchonete" hidden>
         <div>
           <h2>Cardápio simplificado</h2>
           <p class="lead">Uma versão mais simples e direta, para lanchonetes, pastelarias e hamburguerias. Tudo o que precisa para vender pelo WhatsApp, sem complicar para você nem para o cliente.</p>
+          <button type="button" class="demo-open" data-dlg="dlg-lanchonete" data-ev="demo abrir lanchonete">
+            <span class="bgimg" style="background-image:url(assets/demo-lanchonete/item.jpg)" aria-hidden="true"></span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
+          </button>
           <ul class="feats">
             <li><span><b>Cardápio por categorias, com busca.</b> Pastéis, lanches, porções e bebidas, cada um no seu lugar.</span></li>
             <li><span><b>Adicionais e observação em cada item.</b> O cliente marca os extras e escreve como quer o pedido.</span></li>
@@ -368,11 +372,6 @@
             <a class="btn" data-wa="Olá, Tallis! Vi o cardápio simplificado no seu site e quero um para o meu negócio." data-ev="demo lanchonete">Quero um para meu negócio ↗</a>
           </div>
         </div>
-        <button type="button" class="demo-open" data-dlg="dlg-lanchonete" data-ev="demo abrir lanchonete">
-          <span class="bgimg" style="background-image:url(assets/demo-lanchonete/item.jpg)" aria-hidden="true"></span>
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
-        </button>
       </div>
     </div>
   </section>
