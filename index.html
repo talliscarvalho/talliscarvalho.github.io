@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,15 +12,8 @@
 <meta property="og:url" content="https://tallisdocarmo.com.br/">
 <meta property="og:title" content="Tallis do Carmo">
 <meta property="og:description" content="Crio coisas que resolvem o problema do seu negócio.">
-<meta name="theme-color" content="#0A2137" id="tc">
+<meta name="theme-color" content="#F5F5F7">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<script>
-  (function(){
-    var s = null; try { s = localStorage.getItem("tema"); } catch(e){}
-    var th = s || (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.setAttribute("data-theme", th);
-  })();
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,9 +71,7 @@
   .grad{color:var(--blue)}
   .arr{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-  .site-top{padding-top:20px;position:absolute;left:0;right:0;top:0;z-index:5}
   body{position:relative}
-  .site-top .container{display:flex;align-items:center;justify-content:flex-end;gap:16px}
 
   .intro{padding-top:25px}
   .intro .container{display:flex;flex-direction:column;gap:18px}
@@ -128,12 +119,12 @@
   .svc.feat .price b{font-size:22px}
   .svc{position:relative;overflow:hidden;isolation:isolate}
   .svc .bg{position:absolute;right:0;bottom:0;width:62%;height:72%;z-index:-1;pointer-events:none;
-    background:var(--blue);-webkit-mask:var(--img-d) right bottom/contain no-repeat;mask:var(--img-d) right bottom/contain no-repeat;
+    background:var(--blue);-webkit-mask:var(--img) right bottom/contain no-repeat;mask:var(--img) right bottom/contain no-repeat;
     opacity:.2;transition:opacity .3s}
   .svc:hover .bg{opacity:.28}
   .svc.feat .bg{opacity:.24}
   .svc.feat:hover .bg{opacity:.32}
-  [data-theme="light"] .svc .bg{opacity:.12;-webkit-mask-image:var(--img);mask-image:var(--img)}
+  [data-theme="light"] .svc .bg{opacity:.12}
   [data-theme="light"] .svc:hover .bg{opacity:.2}
   [data-theme="light"] .svc.feat .bg{opacity:.15}
   .badge{align-self:flex-start;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
@@ -185,8 +176,7 @@
   /* desktop: cards na horizontal */
   @media (min-width:1000px){
     .container{max-width:1200px;padding:0 40px}
-    .site-top{padding-top:34px}
-
+  
     .intro{padding-top:40px}
     .intro .container{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 72px;align-items:end}
     .intro-text{gap:24px}
@@ -247,24 +237,34 @@
   [data-theme="light"] .pill i{background:var(--blue)}
   body{transition:background-color .3s,color .3s}
 
-  /* botão de tema */
-  .top-actions{display:flex;align-items:center;gap:10px}
-  .theme{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;transition:border-color .2s,background .2s}
-  .theme:hover{border-color:var(--hover-line)}
-  .theme svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1;transition:opacity .25s,transform .35s,filter .25s}
-  .theme .sun{opacity:0;transform:rotate(-45deg) scale(.7);filter:blur(2px)}
-  [data-theme="light"] .theme .sun{opacity:1;transform:none;filter:none}
-  [data-theme="light"] .theme .moon{opacity:0;transform:rotate(45deg) scale(.7);filter:blur(2px)}
 
   /* demonstração: cardápio para pizzarias */
-  .reels{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62%);gap:16px;overflow-x:auto;
-    scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:8px 0 0;list-style:none;scrollbar-width:thin}
-  .reels li{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-  .reels .mini{padding:6px;border-radius:30px;background:oklch(0.16 0.01 265);box-shadow:0 0 0 1px var(--line),0 20px 40px -22px oklch(0 0 0 / .5)}
-  .reels video{display:block;width:100%;aspect-ratio:480/1038;border-radius:24px;background:#fff;object-fit:cover}
-  .reels b{display:block;font-size:16px;font-weight:600}
-  .reels small{display:block;font-size:14px;color:var(--muted);font-weight:300;line-height:1.4;margin-top:2px}
-  @media (min-width:1000px){ .reels{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin-top:24px} }
+  .flow{grid-column:1/-1;position:relative;margin-top:8px;--w:220px;--h:calc(var(--w)*1038/480 + 12px)}
+  .flow-stage{position:relative;height:calc(var(--h) + 8px);overflow:hidden;touch-action:pan-y;user-select:none}
+  .flow .slide{position:absolute;left:50%;top:4px;width:var(--w);margin-left:calc(var(--w)/-2);list-style:none;
+    padding:6px;border-radius:30px;background:oklch(0.16 0.01 265);box-shadow:0 0 0 1px var(--line),0 24px 44px -22px oklch(0 0 0 / .55);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s,filter .45s;cursor:pointer}
+  .flow .slide video{display:block;width:100%;aspect-ratio:480/1038;border-radius:24px;background:#fff;object-fit:cover;pointer-events:none}
+  .flow .slide[data-pos="0"]{transform:none;z-index:3;cursor:default}
+  .flow .slide[data-pos="-1"]{transform:translateX(-62%) scale(.8);z-index:2;opacity:.45;filter:saturate(.2)}
+  .flow .slide[data-pos="1"]{transform:translateX(62%) scale(.8);z-index:2;opacity:.45;filter:saturate(.2)}
+  .flow .slide[data-pos="2"],.flow .slide[data-pos="-2"]{transform:scale(.6);z-index:1;opacity:0;pointer-events:none}
+  .flow-btn{position:absolute;top:calc(var(--h)/2 - 22px);z-index:4;width:46px;height:46px;border-radius:50%;border:0;
+    display:grid;place-items:center;background:oklch(0.985 0.004 265);color:oklch(0.2 0.01 265);cursor:pointer;
+    box-shadow:0 6px 18px oklch(0 0 0 / .3);transition:transform .2s}
+  .flow-btn:hover{transform:scale(1.06)}
+  .flow-btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .flow-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .flow-btn.prev{left:calc(50% - var(--w)/2 - 23px)}
+  .flow-btn.next{left:calc(50% + var(--w)/2 - 23px)}
+  .flow-cap{text-align:center;margin-top:18px;min-height:52px}
+  .flow-cap b{display:block;font-size:17px;font-weight:600}
+  .flow-cap small{display:block;font-size:14.5px;color:var(--muted);font-weight:300;margin-top:3px}
+  .flow-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .flow-dots button{width:8px;height:8px;border-radius:5px;border:0;padding:0;background:var(--line-strong);cursor:pointer;transition:width .3s,background .3s}
+  .flow-dots button[aria-current="true"]{width:24px;background:var(--blue)}
+  @media (min-width:700px){ .flow{--w:250px} }
+  @media (prefers-reduced-motion:reduce){ .flow .slide{transition:none} }
   .demo{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
   .demo h2{margin-bottom:14px}
   .demo .feats{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
@@ -284,21 +284,11 @@
     .phone iframe{height:700px}
     .phone-note{grid-column:2}
   }
-  @media (prefers-reduced-motion:reduce){ body,.theme svg{transition:none} }
+  @media (prefers-reduced-motion:reduce){ body{transition:none} }
   @media (prefers-reduced-motion:reduce){ .track{animation:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
-<header class="site-top">
-  <div class="container">
-    <div class="top-actions">
-      <button type="button" class="theme" id="theme" aria-label="Mudar para o tema claro" aria-pressed="false">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
 
 <main>
   <section class="intro" aria-labelledby="titulo">
@@ -352,12 +342,18 @@
         <div class="screen"><iframe src="https://pizzacardapio.github.io/" title="Modelo de cardápio digital para pizzaria" loading="lazy"></iframe></div>
       </div>
       <p class="phone-note">Nome, preços e horários são exemplos.</p>
-      <ul class="reels" aria-label="O cardápio funcionando">
-        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></div><div><b>Meio a meio</b><small>Desliza cada metade para trocar o sabor.</small></div></li>
-        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></div><div><b>Monte do seu jeito</b><small>Tamanho, massa, borda e adicionais, com o preço na hora.</small></div></li>
-        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></div><div><b>Sacola e cupom</b><small>Bebida em um toque e desconto aplicado na hora.</small></div></li>
-        <li><div class="mini"><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></div><div><b>Pedido no WhatsApp</b><small>CEP preenche o endereço e o pedido sai pronto.</small></div></li>
-      </ul>
+      <div class="flow" id="flow" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
+        <ul class="flow-stage">
+          <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
+          <li class="slide" data-t="Monte do seu jeito" data-d="Tamanho, massa, borda e adicionais, com o preço na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></li>
+          <li class="slide" data-t="Sacola e cupom" data-d="Bebida em um toque e desconto aplicado na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></li>
+          <li class="slide" data-t="Pedido no WhatsApp" data-d="CEP preenche o endereço e o pedido sai pronto."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></li>
+        </ul>
+        <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <p class="flow-cap" aria-live="polite"></p>
+        <div class="flow-dots"></div>
+      </div>
     </div>
   </section>
 
@@ -436,7 +432,7 @@
     a.className = "svc" + (s[4] ? " feat" : "");
     a.href = wa("Olá, Tallis! Quero um orçamento de " + s[3] + ".");
     a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = '<span class="bg" aria-hidden="true" style="--img:url(assets/servicos/svc-' + (i + 1) + '.webp);--img-d:url(assets/servicos/svc-' + (i + 1) + 'd.webp)"></span>' +
+    a.innerHTML = '<span class="bg" aria-hidden="true" style="--img:url(assets/servicos/svc-' + (i + 1) + '.webp)"></span>' +
       (s[5] ? '<span class="badge">' + s[5] + "</span>" : "") +
       '<div class="row1"><h3>' + s[0] + "</h3></div>" +
       "<p>" + s[1] + "</p>" +
@@ -455,18 +451,39 @@
     el.addEventListener("click", function(){ track("whatsapp", el.getAttribute("data-ev") || ""); });
   });
 
-  /* vídeos da demonstração: tocam só quando aparecem na tela */
+  /* carrossel de vídeos da demonstração */
   (function(){
-    var vids=document.querySelectorAll(".reels video");
-    if(!vids.length) return;
+    var root=document.getElementById("flow"); if(!root) return;
+    var slides=[].slice.call(root.querySelectorAll(".slide")), n=slides.length, cur=0, seen=false;
+    var cap=root.querySelector(".flow-cap"), dots=root.querySelector(".flow-dots");
     var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(calm||!("IntersectionObserver" in window)) return;
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting){ if(v.preload!=="auto"){v.preload="auto";v.load();} var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
-      else v.pause();
-    });},{threshold:.35});
-    vids.forEach(function(v){io.observe(v);});
+    slides.forEach(function(s,i){
+      var d=document.createElement("button"); d.type="button"; d.setAttribute("aria-label","Ver "+s.dataset.t);
+      d.onclick=function(){go(i)}; dots.appendChild(d);
+      s.addEventListener("click",function(){ if(swiped){swiped=false;return} if(i!==cur) go(i); });
+    });
+    function pos(i){ var p=((i-cur)%n+n)%n; return p>n/2?p-n:p; }
+    function sync(){
+      slides.forEach(function(s,i){
+        var p=pos(i), v=s.querySelector("video");
+        s.dataset.pos=p; s.setAttribute("aria-hidden",p!==0);
+        if(p===0&&seen&&!calm){ if(v.preload!=="auto"){v.preload="auto";v.load();} v.currentTime=0; var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
+        else v.pause();
+      });
+      [].forEach.call(dots.children,function(d,i){ d.setAttribute("aria-current",i===cur) });
+      cap.innerHTML="<b>"+slides[cur].dataset.t+"</b><small>"+slides[cur].dataset.d+"</small>";
+    }
+    function go(i){ cur=(i%n+n)%n; sync(); }
+    root.querySelector(".prev").onclick=function(){go(cur-1)};
+    root.querySelector(".next").onclick=function(){go(cur+1)};
+    root.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft")go(cur-1); if(e.key==="ArrowRight")go(cur+1); });
+    var sx=null, swiped=false, stage=root.querySelector(".flow-stage");
+    stage.addEventListener("pointerdown",function(e){sx=e.clientX});
+    stage.addEventListener("pointerup",function(e){ if(sx===null)return; var dx=e.clientX-sx; sx=null; swiped=Math.abs(dx)>40; if(swiped) go(cur+(dx<0?1:-1)); });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; sync(); }); },{threshold:.3}).observe(root);
+    }
+    sync();
   })();
   document.querySelectorAll('a.sec[data-ev^="demo"]').forEach(function(el){
     el.addEventListener("click", function(){ track("demo", el.getAttribute("data-ev")); });
@@ -475,21 +492,6 @@
     el.addEventListener("click", function(){ track("email", el.getAttribute("data-ev") || ""); });
   });
 
-  // tema claro / escuro
-  var root = document.documentElement, tb = document.getElementById("theme"), tc = document.getElementById("tc");
-  function syncTheme(){
-    var light = root.getAttribute("data-theme") === "light";
-    tb.setAttribute("aria-pressed", light ? "true" : "false");
-    tb.setAttribute("aria-label", light ? "Mudar para o tema escuro" : "Mudar para o tema claro");
-    tc.setAttribute("content", light ? "#F5F5F7" : "#0A2137");
-  }
-  syncTheme();
-  tb.addEventListener("click", function(){
-    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("tema", next); } catch(e){}
-    syncTheme(); track("tema", next);
-  });
 
   var toast = document.getElementById("toast");
   function say(m){ toast.textContent = m; toast.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove("on"); }, 1800); }
