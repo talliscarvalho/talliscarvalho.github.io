@@ -250,8 +250,9 @@
   @media (prefers-reduced-motion:reduce){ .flow .slide{transition:none} }
   .demo{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
   .demo h2{margin-bottom:14px}
-  .demo .feats{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
-  .demo .feats li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+  .demo .feats{list-style:none;margin:24px 0 30px;display:grid;gap:14px}
+  .demo .feats li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:var(--muted)}
+  .demo .feats b{color:var(--ink);font-weight:600}
   .demo .feats li::before{content:"";flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px}
   .demo .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
   .demo .acts .sec{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);transition:color .2s}
@@ -299,12 +300,13 @@
       <div>
         <p class="eyebrow">✦ Demonstração</p>
         <h2 id="t-pizzaria">Cardápio para pizzarias</h2>
-        <p class="lead">Um modelo funcionando de verdade. Veja como o seu cliente vai pedir: escolhe a pizza, monta do jeito dele e o pedido chega pronto no seu WhatsApp.</p>
+        <p class="lead">Seu próprio canal de pedidos, sem depender de aplicativo de delivery. O cliente monta a pizza no celular e o pedido chega pronto no seu WhatsApp.</p>
         <ul class="feats">
-          <li>Pizza meio a meio, com tamanho, borda e massa à escolha</li>
-          <li>Entrega ou retirada, com taxa, pedido mínimo e cupom de desconto</li>
-          <li>Endereço com busca pelo CEP e localização pelo GPS</li>
-          <li>Sem login e sem aplicativo para baixar: abre direto no celular</li>
+          <li><span><b>Pare de pagar comissão por pedido.</b> O cliente pede direto com você, sem a porcentagem dos aplicativos de delivery.</span></li>
+          <li><span><b>Pedido completo, sem erro de anotação.</b> Sabores, tamanho, borda, endereço, pagamento e total chegam escritos no WhatsApp.</span></li>
+          <li><span><b>Cardápio do jeito da sua pizzaria.</b> Categorias, meio a meio, bordas, adicionais, combos e bebidas, organizados como você trabalha.</span></li>
+          <li><span><b>Promoções que ajudam a vender mais.</b> Destaque a pizza da semana, ofereça cupom e sugira a bebida na hora de fechar o pedido.</span></li>
+          <li><span><b>Bonito e fácil para o cliente.</b> Abre direto no celular, sem login e sem aplicativo para baixar.</span></li>
         </ul>
         <div class="acts">
           <a class="btn" data-wa="Olá, Tallis! Vi o cardápio de pizzaria no seu site e quero um para a minha." data-ev="demo pizzaria">Quero um para minha pizzaria ↗</a>
