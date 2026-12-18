@@ -227,6 +227,27 @@
   .tabs button[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-ink)}
   .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .demo[hidden]{display:none}
+  .demo-open{position:relative;display:grid;place-items:center;align-content:center;gap:18px;width:100%;max-width:440px;justify-self:center;
+    aspect-ratio:4/5;border:0;border-radius:32px;overflow:hidden;cursor:pointer;color:#fff;background:oklch(0.2 0.02 260);isolation:isolate;
+    box-shadow:0 24px 50px -28px oklch(0 0 0 / .5)}
+  .demo-open .bgimg{position:absolute;inset:-30px;z-index:-1;background-size:cover;background-position:center top;filter:blur(16px) saturate(.9);transform:scale(1.1);opacity:.75;transition:transform .5s}
+  .demo-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,oklch(0.15 0.02 260 / .35),oklch(0.15 0.02 260 / .7))}
+  .demo-open:hover .bgimg{transform:scale(1.16)}
+  .demo-open .play{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px oklch(0 0 0 / .35);transition:transform .25s}
+  .demo-open:hover .play{transform:scale(1.07)}
+  .demo-open .play svg{width:34px;height:34px;fill:oklch(0.2 0.01 265);margin-left:5px}
+  .demo-open .txt{text-align:center}
+  .demo-open b{display:block;font-size:20px;font-weight:600}
+  .demo-open small{display:block;font-size:14.5px;opacity:.8;margin-top:4px;font-weight:300}
+  .demo-open:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .demo-dlg{margin:auto;border:0;padding:18px 0 22px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--bg);color:var(--ink);overflow:auto}
+  .demo-dlg::backdrop{background:oklch(0.15 0.02 260 / .55);backdrop-filter:blur(6px)}
+  .demo-dlg .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:0 18px 4px 24px}
+  .demo-dlg .dlg-head b{font-size:17px;font-weight:600}
+  .dlg-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+  .dlg-x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
+  .demo-dlg .flow{margin-top:0}
+  html.dlg-on{overflow:hidden}
   .flow{position:relative;margin-top:8px;--w:220px;--h:calc(var(--w)*1038/480 + 12px)}
   .flow-stage{position:relative;height:calc(var(--h) + 8px);overflow:hidden;touch-action:pan-y;user-select:none}
   .flow .slide{position:absolute;left:50%;top:4px;width:var(--w);margin-left:calc(var(--w)/-2);list-style:none;
@@ -324,19 +345,11 @@
             <a class="sec" href="https://pizzacardapio.github.io/" target="_blank" rel="noopener" data-ev="demo abrir">Testar o modelo ↗</a>
           </div>
         </div>
-        <div class="flow" id="flow-pizzaria" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
-          <ul class="flow-stage">
-            <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Monte do seu jeito" data-d="Tamanho, massa, borda e adicionais, com o preço na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Sacola e cupom" data-d="Bebida em um toque e desconto aplicado na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Pedido no WhatsApp" data-d="CEP preenche o endereço e o pedido sai pronto."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></li>
-          </ul>
-          <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          <p class="flow-cap" aria-live="polite"></p>
-          <div class="flow-dots"></div>
-          <p class="phone-note">Nome, preços e horários são exemplos.</p>
-        </div>
+        <button type="button" class="demo-open" data-dlg="dlg-pizzaria" data-ev="demo abrir pizzaria">
+          <span class="bgimg" style="background-image:url(assets/demo-pizzaria/meio.jpg)" aria-hidden="true"></span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
+        </button>
       </div>
       <div class="demo" id="p-lanchonete" role="tabpanel" aria-labelledby="tab-lanchonete" hidden>
         <div>
@@ -355,18 +368,11 @@
             <a class="btn" data-wa="Olá, Tallis! Vi o cardápio simplificado no seu site e quero um para o meu negócio." data-ev="demo lanchonete">Quero um para meu negócio ↗</a>
           </div>
         </div>
-        <div class="flow" id="flow-lanchonete" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
-          <ul class="flow-stage">
-            <li class="slide" data-t="Cardápio por categoria" data-d="Um toque na categoria e o cardápio vai direto para ela."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/cats.jpg" aria-label="Cardápio por categoria: Um toque na categoria e o cardápio vai direto para ela."><source src="assets/demo-lanchonete/cats.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Adicionais e observação" data-d="O cliente marca os extras e escreve como quer."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/item.jpg" aria-label="Adicionais e observação: O cliente marca os extras e escreve como quer."><source src="assets/demo-lanchonete/item.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Entrega por região" data-d="A taxa muda com a região e o GPS marca o endereço."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/entrega.jpg" aria-label="Entrega por região: A taxa muda com a região e o GPS marca o endereço."><source src="assets/demo-lanchonete/entrega.mp4" type="video/mp4"></video></li>
-            <li class="slide" data-t="Pedido pronto no WhatsApp" data-d="Mensagem completa, com número reserva se o principal não responder."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/final.jpg" aria-label="Pedido pronto no WhatsApp: Mensagem completa, com número reserva se o principal não responder."><source src="assets/demo-lanchonete/final.mp4" type="video/mp4"></video></li>
-          </ul>
-          <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          <p class="flow-cap" aria-live="polite"></p>
-          <div class="flow-dots"></div>
-        </div>
+        <button type="button" class="demo-open" data-dlg="dlg-lanchonete" data-ev="demo abrir lanchonete">
+          <span class="bgimg" style="background-image:url(assets/demo-lanchonete/item.jpg)" aria-hidden="true"></span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="txt"><b>Ver a demonstração</b><small>4 vídeos curtos, sem som</small></span>
+        </button>
       </div>
     </div>
   </section>
@@ -415,6 +421,37 @@
     <div class="copy"><span>© Tallis do Carmo</span></div>
   </div>
 </footer>
+<dialog class="demo-dlg" id="dlg-pizzaria" aria-label="Demonstração: Cardápio para pizzarias">
+  <div class="dlg-head"><b>Cardápio para pizzarias</b><button type="button" class="dlg-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="flow" id="flow-pizzaria" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
+      <ul class="flow-stage">
+        <li class="slide" data-t="Meio a meio" data-d="Desliza cada metade para trocar o sabor."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/meio.jpg" aria-label="Meio a meio: Desliza cada metade para trocar o sabor."><source src="assets/demo-pizzaria/meio.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Monte do seu jeito" data-d="Tamanho, massa, borda e adicionais, com o preço na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/monte.jpg" aria-label="Monte do seu jeito: Tamanho, massa, borda e adicionais, com o preço na hora."><source src="assets/demo-pizzaria/monte.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Sacola e cupom" data-d="Bebida em um toque e desconto aplicado na hora."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/sacola.jpg" aria-label="Sacola e cupom: Bebida em um toque e desconto aplicado na hora."><source src="assets/demo-pizzaria/sacola.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Pedido no WhatsApp" data-d="CEP preenche o endereço e o pedido sai pronto."><video muted loop playsinline preload="none" poster="assets/demo-pizzaria/pedido.jpg" aria-label="Pedido no WhatsApp: CEP preenche o endereço e o pedido sai pronto."><source src="assets/demo-pizzaria/pedido.mp4" type="video/mp4"></video></li>
+      </ul>
+      <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="flow-cap" aria-live="polite"></p>
+      <div class="flow-dots"></div>
+      <p class="phone-note">Nome, preços e horários são exemplos.</p>
+    </div>
+</dialog>
+<dialog class="demo-dlg" id="dlg-lanchonete" aria-label="Demonstração: Cardápio simplificado">
+  <div class="dlg-head"><b>Cardápio simplificado</b><button type="button" class="dlg-x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="flow" id="flow-lanchonete" role="region" aria-roledescription="carrossel" aria-label="O cardápio funcionando">
+      <ul class="flow-stage">
+        <li class="slide" data-t="Cardápio por categoria" data-d="Um toque na categoria e o cardápio vai direto para ela."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/cats.jpg" aria-label="Cardápio por categoria: Um toque na categoria e o cardápio vai direto para ela."><source src="assets/demo-lanchonete/cats.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Adicionais e observação" data-d="O cliente marca os extras e escreve como quer."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/item.jpg" aria-label="Adicionais e observação: O cliente marca os extras e escreve como quer."><source src="assets/demo-lanchonete/item.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Entrega por região" data-d="A taxa muda com a região e o GPS marca o endereço."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/entrega.jpg" aria-label="Entrega por região: A taxa muda com a região e o GPS marca o endereço."><source src="assets/demo-lanchonete/entrega.mp4" type="video/mp4"></video></li>
+        <li class="slide" data-t="Pedido pronto no WhatsApp" data-d="Mensagem completa, com número reserva se o principal não responder."><video muted loop playsinline preload="none" poster="assets/demo-lanchonete/final.jpg" aria-label="Pedido pronto no WhatsApp: Mensagem completa, com número reserva se o principal não responder."><source src="assets/demo-lanchonete/final.mp4" type="video/mp4"></video></li>
+      </ul>
+      <button type="button" class="flow-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="flow-btn next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="flow-cap" aria-live="polite"></p>
+      <div class="flow-dots"></div>
+    </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -482,6 +519,7 @@
       cap.innerHTML="<b>"+slides[cur].dataset.t+"</b><small>"+slides[cur].dataset.d+"</small>";
     }
     function go(i){ cur=(i%n+n)%n; sync(); }
+    root.__go=go;
     root.querySelector(".prev").onclick=function(){go(cur-1)};
     root.querySelector(".next").onclick=function(){go(cur+1)};
     root.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft")go(cur-1); if(e.key==="ArrowRight")go(cur+1); });
@@ -492,6 +530,17 @@
       new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; sync(); }); },{threshold:.3}).observe(root);
     }
     sync();
+  });
+
+  /* janela da demonstração */
+  document.querySelectorAll(".demo-open").forEach(function(b){
+    var d=document.getElementById(b.getAttribute("data-dlg")); if(!d||!d.showModal) return;
+    b.addEventListener("click",function(){ d.showModal(); document.documentElement.classList.add("dlg-on");
+      var f=d.querySelector(".flow"); if(f&&f.__go) f.__go(0); track("demo", b.getAttribute("data-ev")); });
+    d.querySelector(".dlg-x").addEventListener("click",function(){ d.close(); });
+    d.addEventListener("click",function(e){ if(e.target===d) d.close(); });
+    d.addEventListener("close",function(){ document.documentElement.classList.remove("dlg-on");
+      d.querySelectorAll("video").forEach(function(v){ v.pause(); }); });
   });
 
   /* abas da demonstração */
