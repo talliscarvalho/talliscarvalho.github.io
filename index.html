@@ -76,9 +76,6 @@
   .intro{padding-top:25px}
   .intro .container{display:flex;flex-direction:column;gap:18px}
   .intro-text,.intro-side{display:flex;flex-direction:column;gap:18px}
-  .pill{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);
-    border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
-  .pill i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
   h1{font-size:38px;line-height:1.06;font-weight:500;letter-spacing:-.03em;word-spacing:.02em}
   .lead{font-size:17px;line-height:1.45;color:var(--muted);font-weight:300}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;white-space:nowrap;border-radius:999px;
@@ -216,7 +213,6 @@
   }
   [data-theme="light"] .svc{box-shadow:0 1px 2px oklch(0 0 0 / 0.04)}
   [data-theme="light"] .svc:hover{box-shadow:0 8px 24px -12px oklch(0 0 0 / 0.18)}
-  [data-theme="light"] .pill i{background:var(--blue)}
   body{transition:background-color .3s,color .3s}
 
 
@@ -296,7 +292,6 @@
   <section class="intro" aria-labelledby="titulo">
     <div class="container">
       <div class="intro-text">
-        <span class="pill"><i aria-hidden="true"></i>Designer e desenvolvedor web</span>
         <h1 id="titulo">Crio coisas que <span class="grad">resolvem</span> o problema do seu negócio.</h1>
       </div>
       <div class="intro-side">
@@ -311,7 +306,7 @@
 
   <section class="block" id="servicos" aria-labelledby="t-servicos">
     <div class="container">
-      <p class="eyebrow">✦ Serviços</p>
+      <p class="eyebrow">Serviços</p>
       <div class="head">
         <h2 id="t-servicos">O que eu faço pelo seu negócio.</h2>
         <p class="lead">Clique no serviço para pedir o orçamento direto no WhatsApp.</p>
@@ -323,7 +318,7 @@
 
   <section class="block" id="demonstracao" aria-label="Demonstração">
     <div class="container">
-      <p class="eyebrow">✦ Demonstração</p>
+      <p class="eyebrow">Demonstração</p>
       <div class="tabs" role="tablist" aria-label="Escolha o modelo">
         <button type="button" role="tab" id="tab-pizzaria" aria-controls="p-pizzaria" aria-selected="true">Pizzaria <small>completo</small></button>
         <button type="button" role="tab" id="tab-lanchonete" aria-controls="p-lanchonete" aria-selected="false" tabindex="-1">Lanchonete <small>simplificado</small></button>
@@ -378,7 +373,7 @@
 
   <section class="block" aria-labelledby="t-como">
     <div class="container">
-      <p class="eyebrow">✦ Como funciona</p>
+      <p class="eyebrow">Como funciona</p>
       <h2 id="t-como">Sem risco pra você.</h2>
       <ol class="steps">
         <li><span class="n">01</span><div>Entrega em até 5 dias úteis<small>Contados a partir do envio das informações do seu negócio.</small></div></li>
@@ -395,7 +390,7 @@
     <div class="container">
       <div class="final-box">
         <div class="final-left">
-          <p class="eyebrow">✦ Contato e orçamento</p>
+          <p class="eyebrow">Contato e orçamento</p>
           <h2 id="t-contato">Precisa de algo <span class="grad">diferente?</span></h2>
           <p class="lead">Me conta o problema do seu negócio e a gente encontra a solução juntos.</p>
           <a class="btn" data-wa="Olá, Tallis! Quero conversar sobre um projeto." data-ev="contato">Chamar no WhatsApp ↗</a>
