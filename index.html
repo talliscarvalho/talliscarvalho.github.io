@@ -402,7 +402,6 @@
           </div>
           <div class="links">
             <button type="button" id="copyMail">Copiar e-mail</button>
-            <button type="button" id="vcard">Salvar contato</button>
           </div>
         </div>
       </div>
@@ -572,14 +571,6 @@
     track("email", "copiar");
     try { navigator.clipboard.writeText(EMAIL).then(function(){ say("E-mail copiado"); }, function(){ say(EMAIL); }); }
     catch(e){ say(EMAIL); }
-  };
-  document.getElementById("vcard").onclick = function(){
-    track("vcard", "salvar contato");
-    var v = ["BEGIN:VCARD","VERSION:3.0","N:do Carmo;Tallis;;;","FN:Tallis do Carmo","TITLE:Designer e desenvolvedor web",
-      "TEL;TYPE=CELL:+5575992799894","EMAIL:" + EMAIL,"URL:https://tallisdocarmo.com.br/","END:VCARD"].join("\n");
-    var l = document.createElement("a");
-    l.href = URL.createObjectURL(new Blob([v], {type:"text/vcard"})); l.download = "Tallis-do-Carmo.vcf";
-    document.body.appendChild(l); l.click(); l.remove();
   };
 </script>
 </body>
